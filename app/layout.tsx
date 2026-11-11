@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Spline 3D Experience",
-  description: "3D interactive web experience powered by Spline and Next.js.",
+  title: "Athul Raj P R — Portfolio",
+  description: "Athul Raj P R is a UI/UX designer and computer science student creating thoughtful digital experiences.",
   openGraph: {
-    title: "Spline 3D Experience",
-    description: "3D interactive web experience powered by Spline and Next.js.",
+    title: "Athul Raj P R — Portfolio",
+    description: "UI/UX designer and computer science student creating thoughtful digital experiences.",
   },
 };
 

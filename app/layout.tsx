@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Athul Raj P R — Portfolio",
-  description: "Athul Raj P R is a UI/UX designer and computer science student creating thoughtful digital experiences.",
+  description: "Meet Athul Raj P R — designer, organizer, and YouTube creator.",
   openGraph: {
     title: "Athul Raj P R — Portfolio",
-    description: "UI/UX designer and computer science student creating thoughtful digital experiences.",
+    description: "Designer, organizer, and YouTube creator." ,
   },
 };
 

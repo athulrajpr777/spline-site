@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Spline from '@splinetool/react-spline';
+import PlanetTransitionLink from './planet-transition-link';
 
 export default function App() {
   const sceneRef = useRef<HTMLElement>(null);
@@ -36,6 +37,8 @@ export default function App() {
         <div className="planet-canvas" aria-hidden="true">
           <Spline scene="https://prod.spline.design/5OB1xv72KZ1sn5-6/scene.splinecode" />
         </div>
+
+        <PlanetTransitionLink />
 
         <aside className="highlights" aria-label="Selected highlights">
           <p className="highlights-label">A LITTLE ABOUT ME</p>

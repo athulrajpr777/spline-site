@@ -30,7 +30,7 @@ export default function PlanetTransitionLink({
           if (document.body.dataset.warpDirection === activeDirection) {
             delete document.body.dataset.warpDirection;
           }
-        }, 1900)
+        }, 1300)
       : undefined;
 
     return () => {
@@ -55,8 +55,8 @@ export default function PlanetTransitionLink({
         if (document.body.dataset.warpDirection === direction) {
           delete document.body.dataset.warpDirection;
         }
-      }, 1800);
-    }, 300);
+      }, 1200);
+    }, 120);
   }
 
   return (

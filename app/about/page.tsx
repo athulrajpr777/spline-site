@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import PlanetTransitionLink from '../planet-transition-link';
 
 export const metadata = {
   title: 'About Athul Raj P R — Portfolio',
@@ -9,10 +9,7 @@ export default function AboutPage() {
   return (
     <main className="about-page">
       <div className="about-ambience" aria-hidden="true" />
-      <Link className="back-to-planet" href="/" aria-label="Return to the planet">
-        <span aria-hidden="true">←</span>
-        <span>BACK TO PLANET</span>
-      </Link>
+      <PlanetTransitionLink direction="back" href="/" label="BACK TO PLANET" className="back-to-planet" />
 
       <div className="about-content">
         <header className="about-heading">

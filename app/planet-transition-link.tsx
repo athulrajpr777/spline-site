@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 type WarpDirection = 'forward' | 'back';
@@ -10,53 +9,33 @@ type PlanetTransitionLinkProps = {
   href?: string;
   label?: string;
   className?: string;
+  onNavigate?: () => void;
 };
 
 export default function PlanetTransitionLink({
   direction = 'forward',
-  href = '/about',
   label = 'MEET ATHUL',
   className = 'portal-link',
+  onNavigate,
 }: PlanetTransitionLinkProps) {
-  const router = useRouter();
-  const pathname = usePathname();
   const [traveling, setTraveling] = useState(false);
 
   useEffect(() => {
-    const resetTravelState = window.setTimeout(() => setTraveling(false), 0);
-    const activeDirection = document.body.dataset.warpDirection;
-    const clearWarpState = activeDirection
-      ? window.setTimeout(() => {
-          if (document.body.dataset.warpDirection === activeDirection) {
-            delete document.body.dataset.warpDirection;
-          }
-        }, 1300)
-      : undefined;
-
-    return () => {
-      window.clearTimeout(resetTravelState);
-      if (clearWarpState) window.clearTimeout(clearWarpState);
-    };
-  }, [pathname]);
+    if (!traveling) return;
+    const timer = window.setTimeout(() => {
+      setTraveling(false);
+      if (document.body.dataset.warpDirection === direction) {
+        delete document.body.dataset.warpDirection;
+      }
+    }, 520);
+    return () => window.clearTimeout(timer);
+  }, [direction, traveling]);
 
   function travel() {
     if (traveling) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      router.push(href);
-      return;
-    }
-
     document.body.dataset.warpDirection = direction;
     setTraveling(true);
-    window.setTimeout(() => {
-      router.push(href);
-      window.setTimeout(() => {
-        if (document.body.dataset.warpDirection === direction) {
-          delete document.body.dataset.warpDirection;
-        }
-      }, 1200);
-    }, 120);
+    onNavigate?.();
   }
 
   return (

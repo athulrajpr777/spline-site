@@ -68,7 +68,7 @@ export default function App() {
 
         <section className="about-page world-panel" aria-labelledby="about-title" aria-hidden={!isAboutView}>
           <div className="about-ambience" aria-hidden="true" />
-          <PlanetTransitionLink direction="back" label="BACK TO PLANET" className="back-to-planet" isTransitioning={isTransitioning} onNavigate={handleNavigation} />
+          <PlanetTransitionLink direction="back" className="portal-link back-to-planet" isTransitioning={isTransitioning} onNavigate={handleNavigation} />
           <div className="about-content">
             <header className="about-heading">
               <p className="about-eyebrow"><span /> A LITTLE ABOUT THE BUILDER</p>

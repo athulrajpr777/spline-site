@@ -48,7 +48,7 @@ export default function App() {
           <div className="planet-canvas" aria-hidden="true">
             <Spline scene="https://prod.spline.design/5OB1xv72KZ1sn5-6/scene.splinecode" />
           </div>
-          <PlanetTransitionLink isTransitioning={isTransitioning} onNavigate={handleNavigation} />
+          <PlanetTransitionLink className="portal-link meet-athul-link" isTransitioning={isTransitioning} onNavigate={handleNavigation} />
           <aside className="highlights" aria-label="Selected highlights">
             <p className="highlights-label">A LITTLE ABOUT ME</p>
             <p>GOOGLE STUDENT AMBASSADOR <span>2026</span></p>
